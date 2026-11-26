@@ -89,37 +89,33 @@ def lihat_riwayat():
         for i, data in enumerate(riwayat_reservasi, start=1):
             print(f"{i}. {data['penyewa']} ({data['status']}) | {data['lapangan']} | Jam {data['jam']} ({data['durasi']} jam) | Total: Rp{data['total']:,}")
 
-def main():
-    # Perulangan while untuk menu utama hingga memilih keluar (Syarat 3)
-    while True:
-        print(f"{'-' * 92}")
-        print(f"{'SISTEM RESERVASI & SEWA LAPANGAN OLAHRAGA':^92}")
-        print(f"{'-' * 92}")
-        print("1. Lihat Daftar & Harga Lapangan")
-        print("2. Buat Reservasi Baru")
-        print("3. Lihat Riwayat Reservasi")
-        print("4. Keluar")
-        
-        pilihan = input("Pilih menu (1-4): ")
-        os.system("cls")
-        
-        # Percabangan menu utama (Syarat 4)
-        if pilihan == "1":
-            tampilkan_lapangan()
-        elif pilihan == "2":
-            buat_reservasi()
-        elif pilihan == "3":
-            lihat_riwayat()
-        elif pilihan == "4":
-            print(f"{'-' * 92}")
-            print(f"{'TERIMA KASIH TELAH MENGGUNAKAN SISTEM RESERVASI KAMI!':^92}")
-            print(f"{'-' * 92}")
-            break
-        else:
-            print(f"{'-' * 92}")
-            print(f"{'[!] Pilihan tidak valid, silakan masukkan angka 1-4.':^92}")
-            print(f"{'-' * 92}")
 
-# Menjalankan program utama
-if __name__ == "__main__":
-    main()
+# Perulangan while untuk menu utama hingga memilih keluar (Syarat 3)
+while True:
+    print(f"{'-' * 92}")
+    print(f"{'SISTEM RESERVASI & SEWA LAPANGAN OLAHRAGA':^92}")
+    print(f"{'-' * 92}")
+    print("1. Lihat Daftar & Harga Lapangan")
+    print("2. Buat Reservasi Baru")
+    print("3. Lihat Riwayat Reservasi")
+    print("4. Keluar")
+        
+    pilihan = input("Pilih menu (1-4): ")
+    os.system("cls")
+        
+    # Percabangan menu utama (Syarat 4)
+    if pilihan == "1":
+        tampilkan_lapangan()
+    elif pilihan == "2":
+        buat_reservasi()
+    elif pilihan == "3":
+        lihat_riwayat()
+    elif pilihan == "4":
+        print(f"{'-' * 92}")
+        print(f"{'TERIMA KASIH TELAH MENGGUNAKAN SISTEM RESERVASI KAMI!':^92}")
+        print(f"{'-' * 92}")
+        break
+    else:
+        print(f"{'-' * 92}")
+        print(f"{'[!] Pilihan tidak valid, silakan masukkan angka 1-4.':^92}")
+        print(f"{'-' * 92}")

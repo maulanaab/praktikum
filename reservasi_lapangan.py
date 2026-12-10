@@ -1,15 +1,13 @@
 import os
-# Data lapangan disimpan dalam Dictionary (Syarat 2)
+
 daftar_lapangan = {
     "1": {"nama": "Lapangan Futsal A", "harga": 100000},
     "2": {"nama": "Lapangan Badminton B", "harga": 50000},
     "3": {"nama": "Lapangan Basket C", "harga": 150000}
 }
 
-# List untuk menyimpan riwayat reservasi (Syarat 2)
 riwayat_reservasi = []
 
-# Penggunaan Fungsi (Syarat 1)
 def tampilkan_lapangan():
     print(f"{'-' * 92}")
     print(f"{'DAFTAR LAPANGAN OLAHRAGA':^92}")
@@ -21,7 +19,6 @@ def buat_reservasi():
     tampilkan_lapangan()
     kode = input("\nPilih nomor lapangan (1/2/3): ")
     
-    # Percabangan untuk validasi pilihan lapangan (Syarat 4)
     if kode in daftar_lapangan:
         nama_penyewa = input("Masukkan nama penyewa: ")
         status_member = input("Apakah penyewa adalah member? (y/n): ").lower()
@@ -31,7 +28,7 @@ def buat_reservasi():
         lapangan = daftar_lapangan[kode]
         total_harga = lapangan["harga"] * durasi
         
-        # 1. Logika aturan diskon durasi menggunakan if-elif-else (Syarat 4)
+        # diskon durasi
         if durasi >= 3:
             diskon_durasi = total_harga * 0.10
             ket_durasi = "Diskon Durasi 10% (>= 3 jam)"
@@ -42,7 +39,7 @@ def buat_reservasi():
             diskon_durasi = 0
             ket_durasi = "Tidak ada diskon durasi"
             
-        # 2. Logika aturan diskon khusus member (Syarat 4)
+        # diskon member
         if status_member == "y":
             diskon_member = total_harga * 0.05
             ket_member = "Diskon Member 5%"
@@ -55,7 +52,6 @@ def buat_reservasi():
         total_diskon = diskon_durasi + diskon_member
         total_bayar = int(total_harga - total_diskon)
         
-        # Simpan data ke dalam dictionary lalu masukkan ke list riwayat
         data_booking = {
             "penyewa": nama_penyewa,
             "status": label_status,
@@ -90,7 +86,6 @@ def lihat_riwayat():
             print(f"{i}. {data['penyewa']} ({data['status']}) | {data['lapangan']} | Jam {data['jam']} ({data['durasi']} jam) | Total: Rp{data['total']:,}")
 
 
-# Perulangan while untuk menu utama hingga memilih keluar (Syarat 3)
 while True:
     print(f"{'-' * 92}")
     print(f"{'SISTEM RESERVASI & SEWA LAPANGAN OLAHRAGA':^92}")
@@ -103,7 +98,6 @@ while True:
     pilihan = input("Pilih menu (1-4): ")
     os.system("cls")
         
-    # Percabangan menu utama (Syarat 4)
     if pilihan == "1":
         tampilkan_lapangan()
     elif pilihan == "2":

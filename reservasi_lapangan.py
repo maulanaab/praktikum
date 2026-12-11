@@ -28,7 +28,6 @@ def buat_reservasi():
         lapangan = daftar_lapangan[kode]
         total_harga = lapangan["harga"] * durasi
         
-        # diskon durasi
         if durasi >= 3:
             diskon_durasi = total_harga * 0.10
             ket_durasi = "Diskon Durasi 10% (>= 3 jam)"
@@ -39,7 +38,6 @@ def buat_reservasi():
             diskon_durasi = 0
             ket_durasi = "Tidak ada diskon durasi"
             
-        # diskon member
         if status_member == "y":
             diskon_member = total_harga * 0.05
             ket_member = "Diskon Member 5%"

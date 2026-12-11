@@ -23,7 +23,11 @@ def buat_reservasi():
         nama_penyewa = input("Masukkan nama penyewa: ")
         status_member = input("Apakah penyewa adalah member? (y/n): ").lower()
         jam_mulai = input("Masukkan jam mulai (contoh: 14:00): ")
-        durasi = int(input("Masukkan durasi sewa (jam): "))
+        try:
+            durasi = int(input("Masukkan durasi sewa (jam): "))
+        except:
+            print("\n[!] Input durasi tidak valid. Silakan masukkan angka.")
+            return
         
         lapangan = daftar_lapangan[kode]
         total_harga = lapangan["harga"] * durasi
